@@ -1,0 +1,2 @@
+DROP POLICY IF EXISTS "Authenticated coupon reads" ON public.coupons;
+CREATE POLICY "Admins read coupons" ON public.coupons FOR SELECT TO authenticated USING (public.has_role(auth.uid(), 'admin'::app_role));
