@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Boxes, Gem, LayoutDashboard, Receipt, TicketPercent } from "lucide-react";
+import { Boxes, Gem, LayoutDashboard, Receipt, TicketPercent, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { supabase } from "@/integrations/supabase/client";
@@ -18,6 +18,7 @@ const NAV = [
   { to: "/admin/collections", label: "Collections", icon: Boxes, exact: false },
   { to: "/admin/orders", label: "Orders", icon: Receipt, exact: false },
   { to: "/admin/coupons", label: "Coupons", icon: TicketPercent, exact: false },
+  { to: "/admin/customers", label: "Customers & Sales", icon: Users, exact: false },
 ] as const;
 
 function AdminLayout() {
@@ -45,7 +46,7 @@ function AdminLayout() {
   return (
     <div className="border-t border-border bg-background">
       <div className="mx-auto grid max-w-[1400px] md:grid-cols-[220px_minmax(0,1fr)]">
-        <aside className="border-b border-border bg-midnight text-ivory md:min-h-[calc(100svh-8rem)] md:border-b-0">
+        <aside className="min-w-0 border-b border-border bg-midnight text-ivory md:min-h-[calc(100svh-8rem)] md:border-b-0">
           <div className="hidden px-6 pb-4 pt-8 md:block">
             <p className="eyebrow text-[0.6rem] text-soft-gold">House of Induka</p>
             <p className="mt-2 font-display text-2xl">Admin</p>

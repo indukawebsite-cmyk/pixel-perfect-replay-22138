@@ -2,6 +2,14 @@
 - [x] Add the shared muted label beneath customer-facing product selling prices without altering calculations.
 - [x] Verify homepage/shop/men/women listings, three product pages, search, cart and bag at desktop and 375/390/430px; 149 tests passed and automatic build OK.
 
+# Regular prices, customer sign-in and Customers & Sales
+- [x] Restore only the three approved Jaguar regular prices and remove their promotion pricing; stock remains 2 each.
+- [x] Enable immediate email registration while preserving roles and password protections; hosted setting and session/failure tests verified.
+- [x] Add supported phone OTP login and authenticated phone linking without duplicate accounts.
+- [ ] Enable/verify SMS delivery, hosted OTP expiry/attempt/rate limits and new/existing verified phone login; blocked on external SMS provider setup and authorized recipient (phone auth currently disabled).
+- [x] Add server-authorized customer overview, purchase histories and filtered sales dashboard; desktop/mobile real-history checks passed as temporary admin, ordinary-customer denial verified, test role removed.
+- [x] Run full tests and desktop/mobile checks; document PASS/FAIL/NOT CONFIGURED without publishing or real commerce transactions in docs/customer-sales-implementation-report.md.
+
 # Refinement pass
 - [x] Refine product cards, product navigation and session wishlist.
 - [x] Refine collection contrast, navigation and functional catalogue search.

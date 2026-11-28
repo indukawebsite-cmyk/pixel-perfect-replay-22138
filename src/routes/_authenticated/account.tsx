@@ -10,6 +10,7 @@ import { fieldErrors, profileSchema } from "@/lib/auth-validation";
 import { formatPrice } from "@/lib/catalog";
 import { requestCancellation, requestReturn } from "@/lib/cancellations.functions";
 import { isCancellableStatus, withinCancellationWindow } from "@/lib/cancellation-policy";
+import { PhoneOtp } from "@/components/auth/PhoneOtp";
 
 export const Route = createFileRoute("/_authenticated/account")({
   staticData: { sitemap: false },
@@ -127,6 +128,10 @@ function AccountPage() {
               </Button>
             </form>
           )}
+          <section className="mt-10 border-t border-border pt-6">
+            <h2 className="mb-5 text-2xl">Mobile sign-in</h2>
+            <PhoneOtp linking onSuccess={() => { void queryClient.invalidateQueries({ queryKey: ["customer", user.id] }); }} />
+          </section>
           <div className="mt-10 flex flex-wrap gap-3">
             <Button variant="luxOutline" onClick={signOut}>Sign out</Button>
             {isAdmin.data && (

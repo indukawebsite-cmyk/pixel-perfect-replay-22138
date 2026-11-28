@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -13,6 +13,7 @@ export const Route = createFileRoute("/signup")({
 });
 
 function SignUpPage() {
+  const navigate = useNavigate();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<{ tone: "error" | "info"; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -47,7 +48,7 @@ function SignUpPage() {
             if (!parsed.success) return setErrors(fieldErrors(parsed.error));
             setErrors({});
             setBusy(true);
-            const { error } = await supabase.auth.signUp({
+            const { data, error } = await supabase.auth.signUp({
               email: parsed.data.email,
               password: parsed.data.password,
               options: {
@@ -67,9 +68,10 @@ function SignUpPage() {
                       ? "An account with this email already exists. Please sign in."
                       : "We couldn't create your account. Please check your details and try again.",
               });
+            if (data.session && data.user) { void navigate({ to: "/account", replace: true }); return; }
             setMessage({
               tone: "info",
-              text: "Check your email to confirm your account, then sign in.",
+              text: "Your account request was received. Please sign in; if an account already exists, use your existing password.",
             });
           }}
         >

@@ -877,6 +877,28 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_customer_identities: {
+        Args: never
+        Returns: {
+          active: boolean
+          email: string
+          registered_at: string
+          user_id: string
+          verified_phone: string
+        }[]
+      }
+      admin_sales_report: {
+        Args: {
+          p_customer_id?: string
+          p_customer_page?: number
+          p_date_from?: string
+          p_date_to?: string
+          p_method?: string
+          p_page?: number
+          p_status?: string
+        }
+        Returns: Json
+      }
       cancel_order_and_restore: {
         Args: { p_order_id: string; p_reason: string }
         Returns: Json

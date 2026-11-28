@@ -92,6 +92,13 @@
       "when": 1795894009572,
       "tag": "0012_inclusive_gst_tax_snapshots",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795895328990,
+      "tag": "0013_admin_customers_sales_readonly",
+      "breakpoints": true
     }
   ]
 }

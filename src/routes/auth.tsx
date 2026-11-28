@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { AuthField, AuthMessage, AuthShell, authHead } from "@/components/auth/AuthShell";
 import { fieldErrors, safeRedirect, signInSchema } from "@/lib/auth-validation";
+import { PhoneOtp } from "@/components/auth/PhoneOtp";
 
 export const Route = createFileRoute("/auth")({
   staticData: { sitemap: false },
@@ -20,6 +21,8 @@ function SignInPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [mobile, setMobile] = useState(false);
+  const finishSignIn = () => { void navigate({ to: safeRedirect(redirect), replace: true }); };
   return (
     <AuthShell
       eyebrow="Account"
@@ -33,7 +36,11 @@ function SignInPage() {
         </>
       }
     >
-      <form
+      <div className="mb-6 grid grid-cols-2 gap-2" role="group" aria-label="Sign-in method">
+        <Button variant={mobile ? "luxOutline" : "lux"} className="h-auto min-h-12 whitespace-normal px-3 py-3 tracking-normal" aria-pressed={!mobile} onClick={() => setMobile(false)}>Email &amp; password</Button>
+        <Button variant={mobile ? "lux" : "luxOutline"} className="h-auto min-h-12 whitespace-normal px-3 py-3 tracking-normal" aria-pressed={mobile} onClick={() => setMobile(true)}>Login with Mobile Number</Button>
+      </div>
+      {mobile ? <><PhoneOtp onSuccess={finishSignIn} /><p className="mt-5 text-xs leading-relaxed text-muted-foreground">Use the verified mobile number linked to your account. New customers can create an account with email, then verify their mobile number.</p></> : <form
         noValidate
         className="space-y-5"
         onSubmit={async (event) => {
@@ -55,8 +62,7 @@ function SignInPage() {
                 ? "Please confirm your email address using the link we sent, then sign in."
                 : "Email or password is incorrect.",
             );
-          const target = safeRedirect(redirect ? new URL(redirect, window.location.origin).pathname : undefined);
-          void navigate({ to: target, replace: true });
+          finishSignIn();
         }}
       >
         {message && <AuthMessage tone="error">{message}</AuthMessage>}
@@ -71,7 +77,7 @@ function SignInPage() {
           {busy ? "Signing in…" : "Sign in"}
           <ArrowRight />
         </Button>
-      </form>
+      </form>}
     </AuthShell>
   );
 }
