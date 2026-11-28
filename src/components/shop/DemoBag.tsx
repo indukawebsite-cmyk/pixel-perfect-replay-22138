@@ -6,6 +6,7 @@ import { formatPrice, getProduct, productPriceLabel } from "@/lib/catalog";
 import { cartTotal } from "@/lib/demo-cart";
 import { useLiveCatalog } from "@/lib/live-catalog";
 import { SafeImage } from "@/components/shop/SafeImage";
+import { TaxInclusiveLabel } from "@/components/shop/TaxInclusiveLabel";
 export function DemoBag({ onNavigate }: { onNavigate: () => void }) {
   const { items, setQuantity } = useCart();
   useLiveCatalog();
@@ -59,6 +60,7 @@ export function DemoBag({ onNavigate }: { onNavigate: () => void }) {
                   <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                     {productPriceLabel(product)}
                   </p>
+                  <TaxInclusiveLabel price={product.price} />
                   {item.variantId && (
                     <p className="mt-1 text-xs text-muted-foreground">
                       {product.variants?.find((variant) => variant.id === item.variantId)?.label}

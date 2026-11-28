@@ -9,6 +9,7 @@ import { useWishlist } from "@/components/shop/WishlistProvider";
 import { QuantitySelector } from "@/components/shop/QuantitySelector";
 import { VariantSelector } from "@/components/shop/VariantSelector";
 import { ProductAccordion } from "@/components/shop/ProductAccordion";
+import { TaxInclusiveLabel } from "@/components/shop/TaxInclusiveLabel";
 export function ProductInformation({ product }: { product: Product }) {
   const { add } = useCart();
   const { ids, toggle } = useWishlist();
@@ -42,6 +43,7 @@ export function ProductInformation({ product }: { product: Product }) {
           {onSale && <span className="mr-3 text-base text-muted-foreground line-through">{formatPrice(product.compareAtPrice!)}</span>}
           {productPriceLabel(product)}
         </p>
+        <TaxInclusiveLabel price={product.price} />
         <p className="mt-2 text-xs text-muted-foreground">
           {availabilityLabel(product)}
           {product.sku ? ` · SKU ${product.sku}` : ""}

@@ -28,3 +28,4 @@
 - Coupons are re-priced server-side and atomically reserved on order insertion, then redeemed by the existing finalization transaction; unfinished gateway orders retain reservations and are retried rather than released on failure to prevent late-capture double redemption.
 - New order tax snapshots use integer-paise inclusive-tax allocation and validated GST state codes before payment creation; database triggers preserve recorded snapshots and historical NULLs so retries never reprice tax or rewrite old invoices.
 - Seller invoice identity stays in a server-only snapshot module; Shiprocket tax-payload/invoice activation must remain gated until provider totals and the actual invoice are verified, because documented order fields do not guarantee invoice rendering.
+- Customer-facing product prices share TaxInclusiveLabel across cards, details, search and bag lines to keep the disclosure consistent without touching monetary calculations.

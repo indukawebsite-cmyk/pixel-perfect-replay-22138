@@ -6,6 +6,7 @@ import type { CartItem } from "@/lib/demo-cart";
 import { SafeImage } from "@/components/shop/SafeImage";
 import { useLiveCatalog } from "@/lib/live-catalog";
 import { validQuantity } from "@/lib/product-detail";
+import { TaxInclusiveLabel } from "@/components/shop/TaxInclusiveLabel";
 export function CartLines({
   items,
   onQuantity,
@@ -47,6 +48,7 @@ export function CartLines({
               <p className="mt-2 text-xs text-muted-foreground">
                 {formatPrice(product.price)} · Unit price
               </p>
+              <TaxInclusiveLabel price={product.price} />
               {onQuantity ? (
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex h-11 items-center border border-border">

@@ -6,6 +6,7 @@ import { useWishlist } from "@/components/shop/WishlistProvider";
 import { availabilityLabel, formatPrice, isOnSale, productPriceLabel, salePercent, type Product } from "@/lib/catalog";
 import { useCart } from "@/components/shop/CartProvider";
 import { SafeImage } from "@/components/shop/SafeImage";
+import { TaxInclusiveLabel } from "@/components/shop/TaxInclusiveLabel";
 
 export function ProductCard({ product, shopping = false }: { product: Product; shopping?: boolean }) {
   const { ids, toggle } = useWishlist();
@@ -50,10 +51,13 @@ export function ProductCard({ product, shopping = false }: { product: Product; s
       <div className="flex min-w-0 flex-col gap-2 pt-5">
         <h3 className="font-sans text-sm font-medium leading-relaxed text-foreground"><Link to="/products/$productId" params={{ productId: product.id }} className="hover:underline underline-offset-4">{product.name}</Link></h3>
         {onSale && <p className="text-[0.65rem] font-medium uppercase tracking-[0.22em] text-champagne">Diwali Special Sale</p>}
+        <div>
         <p className="text-sm font-normal leading-relaxed text-foreground">
           {onSale && <span className="mr-2 text-muted-foreground line-through">{formatPrice(product.compareAtPrice!)}</span>}
           {productPriceLabel(product)}
         </p>
+        <TaxInclusiveLabel price={product.price} />
+        </div>
         <p className="text-xs leading-relaxed text-muted-foreground">{availabilityLabel(product)}</p>
         {shopping && available && <><Button variant="luxOutline" className="mt-2 h-11 w-full px-2 text-[0.6rem] tracking-normal" onClick={() => { add(product.id); setAdded(true); }} aria-label={`Add ${product.name} to bag`}><Plus />{added ? "Add another" : "Add to bag"}</Button><span role="status" className="sr-only">{added ? `${product.name} added to bag.` : ""}</span></>}
       </div>

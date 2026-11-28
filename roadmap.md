@@ -1,3 +1,7 @@
+# Tax-inclusive pricing display
+- [x] Add the shared muted label beneath customer-facing product selling prices without altering calculations.
+- [x] Verify homepage/shop/men/women listings, three product pages, search, cart and bag at desktop and 375/390/430px; 149 tests passed and automatic build OK.
+
 # Refinement pass
 - [x] Refine product cards, product navigation and session wishlist.
 - [x] Refine collection contrast, navigation and functional catalogue search.
