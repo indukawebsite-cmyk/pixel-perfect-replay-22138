@@ -51,6 +51,6 @@ Limitations: bag survives refresh in this tab when session storage is available;
 - [x] Record owner confirmation that customer shipping is part of the jewellery sale and inclusive of 3% GST.
 - [x] Record the supplied seller name, GSTIN and registered invoice address; validate before invoice activation.
 - [ ] Confirm invoice numbering and verify Shiprocket invoice output before enabling tax invoices.
-- [ ] Implement additive classification and immutable tax snapshots, validated state codes, inclusive tax allocation and admin validation after the pre-implementation checkpoint.
-- [ ] Verify Shiprocket amounts and generated invoice in an explicitly approved safe test environment; no live orders or shipments.
-- [ ] Run new tax scenarios and full regression tests; report build and invoice verification without publishing.
+- [x] Implement additive classification and immutable tax snapshots, validated state codes, inclusive tax allocation and admin validation after the pre-implementation checkpoint.
+- [ ] Verify Shiprocket amounts and generated invoice; blocked on an isolated/explicitly approved safe test environment. Production tax payload and invoice generation remain disabled.
+- [x] Run new tax scenarios (149 tests total), authenticated desktop/mobile state-selection checks and automatic build validation; report unverified invoice output without publishing.

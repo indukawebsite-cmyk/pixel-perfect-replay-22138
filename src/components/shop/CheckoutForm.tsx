@@ -219,16 +219,16 @@ export function CheckoutForm({ coupon, onCoupon }: { coupon?: CouponTotals | nul
   };
 
   return (
-    <form noValidate autoComplete="on" onSubmit={(event) => void submit(event)}>
+    <form className="min-w-0" noValidate autoComplete="on" onSubmit={(event) => void submit(event)}>
       <p className="mb-8 border-y border-border py-4 text-sm leading-loose text-muted-foreground">
         Your details are used only to confirm and deliver this order.
       </p>
       {(["contact", "address"] as const).map((section) => (
-        <fieldset key={section} className="mb-10">
+        <fieldset key={section} className="mb-10 min-w-0">
           <legend className="mb-5 text-3xl font-display">
             {section === "contact" ? "Contact information" : "Shipping address"}
           </legend>
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
             {fields
               .filter((field) => field.section === section)
               .map((field) => (
@@ -255,7 +255,7 @@ export function CheckoutForm({ coupon, onCoupon }: { coupon?: CouponTotals | nul
                       onChange={(event) => update("state", event.target.value)}
                       aria-invalid={Boolean(errors["state"])}
                       aria-describedby={errors["state"] ? "error-state" : undefined}
-                      className="h-12 w-full border border-input bg-background px-3 text-sm outline-none focus:ring-1 focus:ring-ring aria-invalid:border-destructive"
+                      className="h-12 min-w-0 w-full max-w-full border border-input bg-background px-3 text-sm outline-none focus:ring-1 focus:ring-ring aria-invalid:border-destructive"
                     >
                       <option value="">Select state</option>
                       {GST_STATES.map(([code, name]) => <option key={code} value={name}>{name}</option>)}
@@ -303,7 +303,7 @@ export function CheckoutForm({ coupon, onCoupon }: { coupon?: CouponTotals | nul
         </fieldset>
       ))}
 
-      <fieldset className="mb-10" disabled={submitting || applying}>
+      <fieldset className="mb-10 min-w-0" disabled={submitting || applying}>
         <legend className="mb-5 text-3xl font-display">Apply Coupon Code</legend>
         <label htmlFor="coupon-code" className="mb-2 block text-xs">Coupon code</label>
         <div className="flex gap-3">
@@ -314,7 +314,7 @@ export function CheckoutForm({ coupon, onCoupon }: { coupon?: CouponTotals | nul
         {couponError && <p role="alert" className="mt-3 text-sm text-destructive">{couponError}</p>}
       </fieldset>
 
-      <fieldset className="mb-4">
+      <fieldset className="mb-4 min-w-0">
         <legend className="mb-5 text-3xl font-display">Payment</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           {(
