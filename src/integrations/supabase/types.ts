@@ -200,33 +200,66 @@ export type Database = {
       }
       order_items: {
         Row: {
+          cgst_amount: number | null
+          coupon_discount: number | null
           created_at: string
+          gst_rate: number | null
+          hsn_code: string | null
           id: string
+          igst_amount: number | null
           order_id: string
+          original_price: number | null
           product_id: string | null
           product_name: string
+          promotional_discount: number | null
           purchase_price: number
           quantity: number
+          sgst_amount: number | null
+          sku_snapshot: string | null
+          tax_snapshot: Json | null
+          taxable_value: number | null
           variant_id: string | null
         }
         Insert: {
+          cgst_amount?: number | null
+          coupon_discount?: number | null
           created_at?: string
+          gst_rate?: number | null
+          hsn_code?: string | null
           id?: string
+          igst_amount?: number | null
           order_id: string
+          original_price?: number | null
           product_id?: string | null
           product_name: string
+          promotional_discount?: number | null
           purchase_price: number
           quantity: number
+          sgst_amount?: number | null
+          sku_snapshot?: string | null
+          tax_snapshot?: Json | null
+          taxable_value?: number | null
           variant_id?: string | null
         }
         Update: {
+          cgst_amount?: number | null
+          coupon_discount?: number | null
           created_at?: string
+          gst_rate?: number | null
+          hsn_code?: string | null
           id?: string
+          igst_amount?: number | null
           order_id?: string
+          original_price?: number | null
           product_id?: string | null
           product_name?: string
+          promotional_discount?: number | null
           purchase_price?: number
           quantity?: number
+          sgst_amount?: number | null
+          sku_snapshot?: string | null
+          tax_snapshot?: Json | null
+          taxable_value?: number | null
           variant_id?: string | null
         }
         Relationships: [
@@ -259,25 +292,38 @@ export type Database = {
           address_line2: string | null
           cancellation_reason: string | null
           cancelled_at: string | null
+          cgst_amount: number | null
           city: string
           country: string
           coupon_code: string | null
           coupon_payment_method: string | null
           created_at: string
           customer_id: string
+          delivery_state_code: string | null
           discount: number
+          gst_type: string | null
           id: string
           idempotency_key: string | null
+          igst_amount: number | null
+          invoice_number: string | null
+          invoice_status: string | null
+          invoice_url: string | null
+          invoice_verified_at: string | null
           order_number: string
           pin_code: string
+          sgst_amount: number | null
           shipping: number
+          shipping_gst: number | null
           shipping_name: string
           shipping_phone: string
+          shipping_taxable_value: number | null
           state: string
           status: Database["public"]["Enums"]["order_status"]
           stock_deducted: boolean
           stock_restored: boolean
           subtotal: number
+          tax_snapshot: Json | null
+          taxable_value: number | null
           total: number
           updated_at: string
         }
@@ -286,25 +332,38 @@ export type Database = {
           address_line2?: string | null
           cancellation_reason?: string | null
           cancelled_at?: string | null
+          cgst_amount?: number | null
           city: string
           country?: string
           coupon_code?: string | null
           coupon_payment_method?: string | null
           created_at?: string
           customer_id: string
+          delivery_state_code?: string | null
           discount?: number
+          gst_type?: string | null
           id?: string
           idempotency_key?: string | null
+          igst_amount?: number | null
+          invoice_number?: string | null
+          invoice_status?: string | null
+          invoice_url?: string | null
+          invoice_verified_at?: string | null
           order_number?: string
           pin_code: string
+          sgst_amount?: number | null
           shipping?: number
+          shipping_gst?: number | null
           shipping_name: string
           shipping_phone: string
+          shipping_taxable_value?: number | null
           state: string
           status?: Database["public"]["Enums"]["order_status"]
           stock_deducted?: boolean
           stock_restored?: boolean
           subtotal: number
+          tax_snapshot?: Json | null
+          taxable_value?: number | null
           total: number
           updated_at?: string
         }
@@ -313,25 +372,38 @@ export type Database = {
           address_line2?: string | null
           cancellation_reason?: string | null
           cancelled_at?: string | null
+          cgst_amount?: number | null
           city?: string
           country?: string
           coupon_code?: string | null
           coupon_payment_method?: string | null
           created_at?: string
           customer_id?: string
+          delivery_state_code?: string | null
           discount?: number
+          gst_type?: string | null
           id?: string
           idempotency_key?: string | null
+          igst_amount?: number | null
+          invoice_number?: string | null
+          invoice_status?: string | null
+          invoice_url?: string | null
+          invoice_verified_at?: string | null
           order_number?: string
           pin_code?: string
+          sgst_amount?: number | null
           shipping?: number
+          shipping_gst?: number | null
           shipping_name?: string
           shipping_phone?: string
+          shipping_taxable_value?: number | null
           state?: string
           status?: Database["public"]["Enums"]["order_status"]
           stock_deducted?: boolean
           stock_restored?: boolean
           subtotal?: number
+          tax_snapshot?: Json | null
+          taxable_value?: number | null
           total?: number
           updated_at?: string
         }
@@ -480,7 +552,9 @@ export type Database = {
           created_at: string
           description: string | null
           gender: string | null
+          gst_rate: number | null
           highlights: string[]
+          hsn_code: string | null
           id: string
           is_active: boolean
           length_cm: number | null
@@ -493,6 +567,7 @@ export type Database = {
           sku: string | null
           slug: string
           tagline: string | null
+          tax_category: string | null
           updated_at: string
           width_cm: number | null
         }
@@ -503,7 +578,9 @@ export type Database = {
           created_at?: string
           description?: string | null
           gender?: string | null
+          gst_rate?: number | null
           highlights?: string[]
+          hsn_code?: string | null
           id?: string
           is_active?: boolean
           length_cm?: number | null
@@ -516,6 +593,7 @@ export type Database = {
           sku?: string | null
           slug: string
           tagline?: string | null
+          tax_category?: string | null
           updated_at?: string
           width_cm?: number | null
         }
@@ -526,7 +604,9 @@ export type Database = {
           created_at?: string
           description?: string | null
           gender?: string | null
+          gst_rate?: number | null
           highlights?: string[]
+          hsn_code?: string | null
           id?: string
           is_active?: boolean
           length_cm?: number | null
@@ -539,6 +619,7 @@ export type Database = {
           sku?: string | null
           slug?: string
           tagline?: string | null
+          tax_category?: string | null
           updated_at?: string
           width_cm?: number | null
         }

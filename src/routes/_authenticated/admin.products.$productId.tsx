@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { ArrowDown, ArrowUp, Star, Trash2, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { SILVER_JEWELLERY_HSN, SILVER_JEWELLERY_GST_RATE } from "@/lib/product-tax";
 import { AdminHeader, Confirm, Field, StatusPill, areaClass, errorMessage, inputClass } from "@/components/admin/AdminUi";
 import {
   CATEGORIES, deleteImage, getProduct, listCollections, reorderImages, saveProduct, slugify, stockOf,
@@ -22,6 +23,7 @@ const empty: ProductInput = {
   name: "", slug: "", sku: "", price: 0, compare_at_price: null, category: "pendants", collection_id: null, gender: null, is_active: false,
   description: "", tagline: "", highlights: [], material: "", purity: "", length_cm: null, width_cm: null,
   meta_title: "", meta_description: "", stock: 0,
+  tax_category: "silver_jewellery", hsn_code: SILVER_JEWELLERY_HSN, gst_rate: SILVER_JEWELLERY_GST_RATE,
 };
 
 const num = (v: string) => (v.trim() === "" ? null : Number(v));
@@ -138,6 +140,20 @@ function ProductEditor() {
             </Field>
             <Field label="Material" hint="Only if confirmed."><input className={inputClass} value={form.material ?? ""} onChange={(e) => set("material", e.target.value)} /></Field>
             <Field label="Purity" hint="Only if confirmed."><input className={inputClass} value={form.purity ?? ""} onChange={(e) => set("purity", e.target.value)} /></Field>
+            <Field label="Tax category">
+              <select className={inputClass} value={form.tax_category ?? ""} onChange={(e) => {
+                const value = e.target.value || null;
+                setForm((current) => ({ ...current, tax_category: value,
+                  ...(value === "silver_jewellery" ? { hsn_code: SILVER_JEWELLERY_HSN, gst_rate: SILVER_JEWELLERY_GST_RATE }
+                    : isNew ? { hsn_code: null, gst_rate: null } : {}) }));
+              }}>
+                <option value="">Unclassified</option>
+                <option value="silver_jewellery">925 Sterling Silver Jewellery</option>
+                <option value="other">Other</option>
+              </select>
+            </Field>
+            <Field label="HSN code"><input className={inputClass} inputMode="numeric" maxLength={8} value={form.hsn_code ?? ""} onChange={(e) => set("hsn_code", e.target.value || null)} required={form.tax_category === "silver_jewellery"} /></Field>
+            <Field label="GST rate (%)"><input className={inputClass} type="number" min={0} max={100} step="0.01" value={form.gst_rate ?? ""} onChange={(e) => set("gst_rate", num(e.target.value))} required={form.tax_category === "silver_jewellery"} /></Field>
             <Field label="Length (cm)"><input type="number" min={0} step="0.1" className={inputClass} value={form.length_cm ?? ""} onChange={(e) => set("length_cm", num(e.target.value))} /></Field>
             <Field label="Width (cm)"><input type="number" min={0} step="0.1" className={inputClass} value={form.width_cm ?? ""} onChange={(e) => set("width_cm", num(e.target.value))} /></Field>
           </section>

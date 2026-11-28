@@ -9,6 +9,7 @@ import { placeOrder, confirmRazorpayPayment } from "@/lib/checkout.functions";
 import { useCart } from "@/components/shop/CartProvider";
 import { applyCoupon } from "@/lib/coupons.functions";
 import type { CouponTotals } from "@/components/shop/OrderSummary";
+import { GST_STATES } from "@/lib/india-gst-states";
 
 const fields = [
   { key: "name", label: "Customer name", max: 100, section: "contact" },
@@ -245,7 +246,21 @@ export function CheckoutForm({ coupon, onCoupon }: { coupon?: CouponTotals | nul
                   >
                     {field.label}
                   </label>
-                  <input
+                  {field.key === "state" ? (
+                    <select
+                      id="checkout-state"
+                      name="state"
+                      required
+                      value={values.state}
+                      onChange={(event) => update("state", event.target.value)}
+                      aria-invalid={Boolean(errors["state"])}
+                      aria-describedby={errors["state"] ? "error-state" : undefined}
+                      className="h-12 w-full border border-input bg-background px-3 text-sm outline-none focus:ring-1 focus:ring-ring aria-invalid:border-destructive"
+                    >
+                      <option value="">Select state</option>
+                      {GST_STATES.map(([code, name]) => <option key={code} value={name}>{name}</option>)}
+                    </select>
+                  ) : <input
                     id={`checkout-${field.key}`}
                     name={field.key}
                     type={"type" in field ? field.type : "text"}
@@ -257,7 +272,7 @@ export function CheckoutForm({ coupon, onCoupon }: { coupon?: CouponTotals | nul
                     aria-invalid={Boolean(errors[field.key])}
                     aria-describedby={errors[field.key] ? `error-${field.key}` : undefined}
                     className="h-12 w-full border border-input bg-transparent px-3 text-sm outline-none focus:ring-1 focus:ring-ring aria-invalid:border-destructive"
-                  />
+                  />}
                   {errors[field.key] && (
                     <p id={`error-${field.key}`} className="mt-2 text-xs text-destructive">
                       {errors[field.key]}

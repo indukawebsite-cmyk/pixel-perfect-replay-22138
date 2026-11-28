@@ -2,6 +2,7 @@
 // enforced by database and storage access rules (has_role admin), not by this code.
 import { supabase } from "@/integrations/supabase/client";
 import { PRODUCT_IMAGE_BUCKET, thumbPath } from "@/lib/catalog-source";
+import { validateProductTax } from "@/lib/product-tax";
 
 export const LOW_STOCK = 1;
 export const CATEGORIES = ["pendants", "earrings", "rings", "necklaces", "bracelets"] as const;
@@ -12,6 +13,7 @@ export type AdminProduct = {
   category: string; collection_id: string | null; is_active: boolean; description: string | null; tagline: string | null;
   highlights: string[]; material: string | null; purity: string | null; length_cm: number | null; width_cm: number | null;
   meta_title: string | null; meta_description: string | null; gender: string | null; updated_at: string;
+  hsn_code: string | null; gst_rate: number | null; tax_category: string | null;
   product_variants: { id: string; stock_quantity: number }[];
   product_images: AdminImage[];
 };
@@ -34,7 +36,7 @@ async function sign(paths: string[]) {
 }
 
 const PRODUCT_SELECT =
-  "id, name, slug, sku, price, compare_at_price, category, collection_id, is_active, description, tagline, highlights, material, purity, length_cm, width_cm, meta_title, meta_description, gender, updated_at, product_variants(id, stock_quantity), product_images(id, image_url, alt_text, display_order)";
+  "id, name, slug, sku, price, compare_at_price, category, collection_id, is_active, description, tagline, highlights, material, purity, hsn_code, gst_rate, tax_category, length_cm, width_cm, meta_title, meta_description, gender, updated_at, product_variants(id, stock_quantity), product_images(id, image_url, alt_text, display_order)";
 
 export async function listProducts(): Promise<AdminProduct[]> {
   const { data, error } = await supabase.from("products").select(PRODUCT_SELECT).order("sku");
@@ -64,6 +66,7 @@ export async function getProduct(id: string): Promise<AdminProduct | null> {
 export type ProductInput = Omit<AdminProduct, "id" | "updated_at" | "product_variants" | "product_images"> & { stock: number };
 
 export async function saveProduct(id: string | null, input: ProductInput, variantId?: string) {
+  validateProductTax(input);
   const { stock, ...fields } = input;
   let productId = id;
   if (productId) {

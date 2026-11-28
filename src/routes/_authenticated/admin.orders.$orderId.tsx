@@ -57,6 +57,25 @@ function OrderDetail() {
             <dt>Shipping</dt><dd className="text-right">{formatPrice(Number(o.shipping))}</dd>
             <dt className="font-medium">Total</dt><dd className="text-right font-medium">{formatPrice(Number(o.total))}</dd>
           </dl>
+          <h2 className="mt-10 text-2xl">Tax specifications</h2>
+          {o.tax_snapshot ? <>
+            <p className="mt-3 text-sm text-muted-foreground">GST included · delivery state {o.delivery_state_code}</p>
+            <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
+              <dt>Taxable value (including shipping)</dt><dd className="text-right">{formatPrice(Number(o.taxable_value))}</dd>
+              <dt>CGST</dt><dd className="text-right">{formatPrice(Number(o.cgst_amount))}</dd>
+              <dt>SGST</dt><dd className="text-right">{formatPrice(Number(o.sgst_amount))}</dd>
+              <dt>IGST</dt><dd className="text-right">{formatPrice(Number(o.igst_amount))}</dd>
+              <dt>Shipping taxable value</dt><dd className="text-right">{formatPrice(Number(o.shipping_taxable_value))}</dd>
+              <dt>Shipping GST (included above)</dt><dd className="text-right">{formatPrice(Number(o.shipping_gst))}</dd>
+            </dl>
+            <ul className="mt-4 divide-y divide-border border-y border-border">
+              {o.order_items.map((item) => <li key={item.id} className="py-3 text-sm">
+                <p>{item.product_name} · {item.sku_snapshot} · HSN {item.hsn_code} · GST {item.gst_rate}%</p>
+                <p className="mt-1 text-muted-foreground">Taxable {formatPrice(Number(item.taxable_value))} · CGST {formatPrice(Number(item.cgst_amount))} · SGST {formatPrice(Number(item.sgst_amount))} · IGST {formatPrice(Number(item.igst_amount))}</p>
+              </li>)}
+            </ul>
+            <p className="mt-4 text-sm text-muted-foreground">Tax invoice pending verification.</p>
+          </> : <p className="mt-3 text-sm text-muted-foreground">Historical order — tax details were not recorded. No recalculation has been applied.</p>}
           <h2 className="mt-10 text-2xl">History</h2>
           <ul className="mt-4 flex flex-col gap-2 text-sm">
             <li>{date(o.created_at)} — order created ({o.status})</li>

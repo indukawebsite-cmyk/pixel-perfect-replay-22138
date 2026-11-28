@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { gstStateByCode, gstStateByName } from "@/lib/india-gst-states";
 
 // Client-safe checkout validation, shared by the checkout form and the
 // server functions (the server always re-validates).
@@ -26,7 +27,17 @@ export const checkoutAddressSchema = z.object({
   pin: z.string().regex(/^[1-9]\d{5}$/, "Enter a valid 6-digit PIN code."),
   city: text("City", 80),
   state: text("State", 80),
+  stateCode: z.string().regex(/^\d{2}$/, "Select a valid delivery state.").optional(),
   country: z.literal("India"),
+}).superRefine((address, context) => {
+  const state = gstStateByName(address.state);
+  if (!state || (address.stateCode !== undefined && (!gstStateByCode(address.stateCode) || address.stateCode !== state[0]))) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ["state"], message: "Select a valid Indian delivery state." });
+  }
+}).transform((address) => {
+  const state = gstStateByName(address.state);
+  if (!state) throw new Error("INVALID_DELIVERY_STATE");
+  return { ...address, stateCode: state[0] };
 });
 
 export const checkoutItemSchema = z.object({

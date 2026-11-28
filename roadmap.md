@@ -49,7 +49,8 @@ Limitations: bag survives refresh in this tab when session storage is available;
 # HSN, GST and tax invoices
 - [x] Inspect live schema, server pricing, Shiprocket API contracts and existing safeguards; prepare pre-implementation report.
 - [x] Record owner confirmation that customer shipping is part of the jewellery sale and inclusive of 3% GST.
-- [ ] Confirm seller legal identity/GSTIN and invoice numbering before enabling tax invoices.
+- [x] Record the supplied seller name, GSTIN and registered invoice address; validate before invoice activation.
+- [ ] Confirm invoice numbering and verify Shiprocket invoice output before enabling tax invoices.
 - [ ] Implement additive classification and immutable tax snapshots, validated state codes, inclusive tax allocation and admin validation after the pre-implementation checkpoint.
 - [ ] Verify Shiprocket amounts and generated invoice in an explicitly approved safe test environment; no live orders or shipments.
 - [ ] Run new tax scenarios and full regression tests; report build and invoice verification without publishing.

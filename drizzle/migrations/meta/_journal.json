@@ -85,6 +85,13 @@
       "when": 1795377495062,
       "tag": "0011_restrict_coupon_reads_to_admins",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795894009572,
+      "tag": "0012_inclusive_gst_tax_snapshots",
+      "breakpoints": true
     }
   ]
 }

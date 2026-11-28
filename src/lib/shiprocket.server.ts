@@ -2,6 +2,8 @@
 // never break an order that is already placed and paid.
 // fastrr Headless Checkout is intentionally NOT wired here — it stays
 // disabled until onboarding and credentials are confirmed.
+import { proposedShiprocketTaxFields, SHIPROCKET_TAX_VERIFIED } from "@/lib/shiprocket-tax";
+import type { TaxSnapshot } from "@/lib/gst";
 
 const BASE = "https://apiv2.shiprocket.in/v1/external";
 
@@ -88,6 +90,11 @@ export async function createShipmentBestEffort(
         sub_total: Number(order.subtotal),
         shipping_charges: Number(order.shipping),
         total_discount: Number(order.discount),
+        // This override stays disabled until totals and generated invoice PDF
+        // have been verified. Historical orders always use the existing path.
+        ...(SHIPROCKET_TAX_VERIFIED && order.tax_snapshot
+          ? proposedShiprocketTaxFields(order.tax_snapshot as TaxSnapshot)
+          : {}),
         // Parcel defaults until per-product packing data is finalised;
         // override via secrets if the configured values differ.
         length: Number(process.env["SHIPROCKET_PARCEL_LENGTH_CM"] || 20),
