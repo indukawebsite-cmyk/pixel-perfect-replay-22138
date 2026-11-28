@@ -3,7 +3,7 @@ import { SELLER_GST_STATE_CODE } from "@/lib/product-tax";
 // Owner-supplied business details, not credentials. Used only when recording
 // a new order snapshot; never used to rewrite historical invoices.
 export const INVOICE_SELLER = {
-  legalName: "INDUKA",
+  legalName: "INDUKA JEWELS PRIVATE LIMITED",
   gstin: "09AAJCI0195C1ZN",
   address: "5/71 Rastogi Street",
   city: "Farrukhabad",

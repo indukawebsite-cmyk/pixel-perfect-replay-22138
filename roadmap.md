@@ -3,6 +3,8 @@
 - [x] Verify homepage/shop/men/women listings, three product pages, search, cart and bag at desktop and 375/390/430px; 149 tests passed and automatic build OK.
 
 # Regular prices, customer sign-in and Customers & Sales
+- [x] Correct legal seller name to INDUKA JEWELS PRIVATE LIMITED for new billing snapshots; preserve storefront brand and historical invoices.
+- [ ] Verify legal name in generated Shiprocket PDF; blocked because invoice generation remains gated pending approved safe provider verification and invoice numbering.
 - [x] Restore only the three approved Jaguar regular prices and remove their promotion pricing; stock remains 2 each.
 - [x] Enable immediate email registration while preserving roles and password protections; hosted setting and session/failure tests verified.
 - [x] Add supported phone OTP login and authenticated phone linking without duplicate accounts.

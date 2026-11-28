@@ -89,7 +89,7 @@ describe("admin and seller tax validation", () => {
     expect(other.hsn_code).toBe("482010");
   });
   it("records the exact approved seller name, address and valid state-09 GSTIN", () => {
-    expect(sellerSnapshot()).toMatchObject({ legalName: "INDUKA", gstin: "09AAJCI0195C1ZN", address: "5/71 Rastogi Street", city: "Farrukhabad", pin: "209625", stateCode: "09" });
+    expect(sellerSnapshot()).toMatchObject({ legalName: "INDUKA JEWELS PRIVATE LIMITED", gstin: "09AAJCI0195C1ZN", address: "5/71 Rastogi Street", city: "Farrukhabad", pin: "209625", stateCode: "09" });
     expect(validGstin("09AAJCI0195C1ZN")).toBe(true);
     expect(validGstin("09AAJCI0195C1Z0")).toBe(false);
   });

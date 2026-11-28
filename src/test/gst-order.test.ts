@@ -22,7 +22,7 @@ describe("tax-aware server order integration", () => {
       quote: { lines: [line], subtotal: 1030, discount: 206, shipping: 103, total: 927, couponCode: "FAMILYFIRST" } });
     expect(rows["orders"]).toMatchObject({ total: 927, taxable_value: 900, cgst_amount: 13.5, sgst_amount: 13.5, igst_amount: 0,
       shipping_taxable_value: 100, shipping_gst: 3, delivery_state_code: "09", invoice_status: "not_ready",
-      tax_snapshot: { billingAddress: address, deliveryAddress: address, seller: { gstin: "09AAJCI0195C1ZN" } } });
+      tax_snapshot: { billingAddress: address, deliveryAddress: address, seller: { legalName: "INDUKA JEWELS PRIVATE LIMITED", gstin: "09AAJCI0195C1ZN" } } });
     expect(rows["order_items"]).toEqual([expect.objectContaining({ sku_snapshot: "BR001", hsn_code: "711311", gst_rate: 3,
       purchase_price: 1030, coupon_discount: 206, taxable_value: 800, cgst_amount: 12, sgst_amount: 12 })]);
     expect(rows["payments"]).toMatchObject({ amount: 927 });

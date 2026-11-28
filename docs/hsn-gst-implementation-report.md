@@ -11,7 +11,7 @@ No website was published or deployed. No order, payment, refund or shipment was 
 ## Owner-confirmed configuration
 
 - Applicable jewellery HSN: **711311**; GST **3% included in selling prices**.
-- Seller: **INDUKA**, GSTIN **09AAJCI0195C1ZN**.
+- Seller: **INDUKA JEWELS PRIVATE LIMITED**, GSTIN **09AAJCI0195C1ZN** (owner-corrected legal name on 28 November 2026; customer-facing brand remains INDUKA).
 - Registered invoice address: **5/71 Rastogi Street, Farrukhabad, Uttar Pradesh 209625, India**.
 - Seller GST state code: **09**. GSTIN format, checksum and state prefix pass validation; government registration status was not independently checked.
 - Customer shipping forms part of the jewellery sale and is **inclusive of 3% GST**, confirmed by the owner following CA review.
