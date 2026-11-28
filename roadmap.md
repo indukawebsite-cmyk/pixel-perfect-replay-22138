@@ -45,3 +45,11 @@ Limitations: bag survives refresh in this tab when session storage is available;
 - [x] Add checkout coupon controls and admin redemption history.
 - [x] Run full tests, isolated PostgreSQL redemption checks, and signed-out desktop/mobile login checks without real transactions.
 - [ ] Verify authenticated coupon apply/remove and admin history in the preview; blocked until the requesting user signs in (no matching account for session minting).
+
+# HSN, GST and tax invoices
+- [x] Inspect live schema, server pricing, Shiprocket API contracts and existing safeguards; prepare pre-implementation report.
+- [x] Record owner confirmation that customer shipping is part of the jewellery sale and inclusive of 3% GST.
+- [ ] Confirm seller legal identity/GSTIN and invoice numbering before enabling tax invoices.
+- [ ] Implement additive classification and immutable tax snapshots, validated state codes, inclusive tax allocation and admin validation after the pre-implementation checkpoint.
+- [ ] Verify Shiprocket amounts and generated invoice in an explicitly approved safe test environment; no live orders or shipments.
+- [ ] Run new tax scenarios and full regression tests; report build and invoice verification without publishing.
