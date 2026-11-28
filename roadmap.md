@@ -8,7 +8,7 @@
 - [x] Restore only the three approved Jaguar regular prices and remove their promotion pricing; stock remains 2 each.
 - [x] Enable immediate email registration while preserving roles and password protections; hosted setting and session/failure tests verified.
 - [x] Add supported phone OTP login and authenticated phone linking without duplicate accounts.
-- [ ] Enable/verify SMS delivery, hosted OTP expiry/attempt/rate limits and new/existing verified phone login; blocked on external SMS provider setup and authorized recipient (phone auth currently disabled).
+- [ ] Enable/verify SMS delivery, hosted OTP expiry/attempt/rate limits and new/existing verified phone login; owner reports TextLocal configured, but hosted settings still report phone sign-in OFF with provider twilio — needs the Phone settings toggle/provider save confirmed. Authorized test recipient: +918377877923.
 - [x] Add server-authorized customer overview, purchase histories and filtered sales dashboard; desktop/mobile real-history checks passed as temporary admin, ordinary-customer denial verified, test role removed.
 - [x] Run full tests and desktop/mobile checks; document PASS/FAIL/NOT CONFIGURED without publishing or real commerce transactions in docs/customer-sales-implementation-report.md.
 
